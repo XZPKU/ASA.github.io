@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ASA: Appearance and Structure-aligned Image Generation for Domain Adaptation Object Detection. Target-like appearance, faithful object layouts, and flexible integration with MRT.">
+    <meta name="theme-color" content="#ffffff">
+    <title>ASA | Appearance and Structure-aligned Image Generation</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#abstract">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="ASA home">ASA<span aria-hidden="true">.</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">Menu <span aria-hidden="true">☰</span></button>
+        <div class="nav-links" id="site-nav">
+          <a href="#abstract">Abstract</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#resources">Resources</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section" aria-labelledby="project-title">
+        <p class="project-mark">ASA</p>
+        <h1 id="project-title">Appearance and Structure-aligned<br>Image Generation For<br>Domain Adaptation Object Detection</h1>
+        <p class="venue">AAAI2027</p>
+        <p class="hero-subtitle">Target-like appearance, faithful object layouts.</p>
+        <div class="actions" aria-label="Project resources">
+          <!-- Paper URL intentionally empty. Fill href when a public paper URL is available. -->
+          <a id="paper-link" class="button disabled" href="" aria-disabled="true" tabindex="-1" data-pending-link>Paper <span class="pending-label">Coming soon</span></a>
+          <a class="button primary" href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model" target="_blank" rel="noopener noreferrer">Models <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data" target="_blank" rel="noopener noreferrer">Datasets <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#method">Method overview <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section id="abstract" class="section" aria-labelledby="abstract-title">
+        <div class="section-heading">
+          <p class="section-kicker">The idea</p>
+          <h2 id="abstract-title">Abstract</h2>
+        </div>
+        <div class="copy">
+          <p>Domain Adaptive Object Detection (DAOD) transfers a detector from a labeled source domain to an unlabeled target domain. Existing approaches primarily address domain shift through detector learning, while data generation offers a complementary way to enrich training with labeled, target-domain-like images. Effective generation must satisfy two requirements: <strong>aligning appearance while preserving detection labels</strong>, and <strong>aligning scene structure, including object scales and spatial distributions</strong>.</p>
+          <p>We propose <strong>Appearance and Structure-Aligned Image Generation (ASA)</strong>, a flexible pipeline with two complementary modules. Appearance alignment combines progressive foreground inpainting, feature-matched target instance pasting, and background inpainting with latent refinement. Structure alignment learns small adjustments to source layouts through a lightweight layout encoder, domain classifier, and shifter trained with target pseudo layouts.</p>
+          <p>ASA supports a source-layout configuration without additional generation or layout model training, and an adapted-layout configuration with lightweight layout learning. The generated images and corresponding detection annotations can be integrated into existing DAOD methods. This release provides the generation pipeline and <strong>MRT</strong> training and evaluation on four adaptation benchmarks.</p>
+        </div>
+      </section>
+
+      <section id="motivation" class="section" aria-labelledby="motivation-title">
+        <div class="section-heading">
+          <p class="section-kicker">Motivation</p>
+          <h2 id="motivation-title">Beyond a change in visual style</h2>
+          <p>Useful generated data must look like the target domain and provide reliable detection supervision.</p>
+        </div>
+        <div class="motivation-grid">
+          <article class="motivation-card">
+            <span class="number-tag">01</span>
+            <h3>Appearance with label fidelity</h3>
+            <p>Style transfer can change object identity or location, compromising the source annotations. Layout-conditioned generation can preserve boxes yet miss the appearance of real target instances. ASA aligns instance appearance within the desired layout.</p>
+          </article>
+          <article class="motivation-card">
+            <span class="number-tag">02</span>
+            <h3>Target-like scene structure</h3>
+            <p>Source and target domains also differ in object size and position. Transferring appearance alone can retain source-specific scene statistics. Learning the target layout distribution allows varied source layouts to be adapted without simply copying a limited set of target layouts.</p>
+          </article>
+        </div>
+        <div class="figure-grid">
+          <figure>
+            <a class="figure-link" href="assets/area.png" target="_blank" rel="noopener noreferrer" aria-label="Open object area comparison at full resolution"><img src="assets/area.png" alt="Comparison of object area ratio distributions in VOC and Clipart" loading="lazy" decoding="async" width="1370" height="630"></a>
+            <figcaption><strong>Object scales.</strong> Per-category object-area ratios reveal a structural gap between VOC and Clipart.</figcaption>
+          </figure>
+          <figure>
+            <a class="figure-link" href="assets/center_compare.png" target="_blank" rel="noopener noreferrer" aria-label="Open object center comparison at full resolution"><img src="assets/center_compare.png" alt="Comparison of object center positions in VOC and Clipart" loading="lazy" decoding="async" width="1198" height="545"></a>
+            <figcaption><strong>Object positions.</strong> The two domains also exhibit different spatial distributions.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="highlights" class="section" aria-labelledby="highlights-title">
+        <div class="section-heading">
+          <p class="section-kicker">Contributions</p>
+          <h2 id="highlights-title">Two alignments. One generation pipeline.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="number-tag" aria-hidden="true">↗</span><h3>Data generation for DAOD</h3><p>Generate target-domain-like image–annotation pairs that complement existing adaptation methods without requiring a new detector architecture.</p></article>
+          <article class="feature-card"><span class="number-tag" aria-hidden="true">◈</span><h3>Appearance alignment</h3><p>Combine text-guided inpainting and matched target-instance pasting with background generation and latent refinement.</p></article>
+          <article class="feature-card"><span class="number-tag" aria-hidden="true">⊞</span><h3>Structure alignment</h3><p>Learn target-like layout statistics through a lightweight, regularized shifter while retaining the diversity of source scenes.</p></article>
+        </div>
+      </section>
+
+      <section id="method" class="section" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="section-kicker">Method</p>
+          <h2 id="method-title">Framework overview</h2>
+          <p>Start from a labeled source scene. Choose a layout, align its appearance, and retain the corresponding detection annotations.</p>
+        </div>
+        <figure class="wide-figure">
+          <a class="figure-link" href="assets/method.png" target="_blank" rel="noopener noreferrer" aria-label="Open the ASA framework diagram at full resolution"><img src="assets/method.png" alt="ASA framework: source and pseudo target layouts train the classifier and shifter; original or adapted layouts guide foreground inpainting, target instance pasting, and background refinement" loading="lazy" decoding="async" width="2200" height="986"></a>
+          <figcaption><strong>Appearance and Structure-Aligned Image Generation.</strong> The structure module selects or adapts the layout. The appearance module transforms foreground instances and completes the background to produce labeled, target-domain-like images. Select the figure to view it at full resolution.</figcaption>
+        </figure>
+        <div class="steps">
+          <article class="step"><span class="step-index">1</span><div><h3>Choose the layout</h3><p>Preserve the source layout, or use the learned shifter. A domain classifier distinguishes source layouts from target pseudo layouts; the shifter learns small spatial changes that confuse the classifier while keeping object categories fixed.</p></div></article>
+          <article class="step"><span class="step-index">2</span><div><h3>Align the foreground</h3><p>Progressively transform source instances through text-conditioned inpainting or paste visually matched target instances into their desired bounding boxes.</p></div></article>
+          <article class="step"><span class="step-index">3</span><div><h3>Complete and refine</h3><p>Inpaint the background and refine the image using latent normalization to reduce foreground–background inconsistencies. Pair the final image with its layout for detector training.</p></div></article>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card"><p class="mode-label">Default configuration</p><h3>Source layout</h3><p>Use the original source boxes and categories. No additional training of the image-generation or layout models is required.</p></article>
+          <article class="mode-card"><p class="mode-label">Optional configuration</p><h3>Adapted layout</h3><p>Train a lightweight classifier and shifter on source GT and target pseudo layouts. The released implementation activates the shifter with probability <strong>0.2</strong>; other images use their source layouts.</p></article>
+        </div>
+      </section>
+
+      <section id="results" class="section" aria-labelledby="results-title">
+        <div class="section-heading">
+          <p class="section-kicker">Experiments</p>
+          <h2 id="results-title">MRT + ASA on four benchmarks</h2>
+          <p>Results measured with the released MRT code and checkpoints on each complete target validation split.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="MRT evaluation results; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption class="sr-only">MRT + ASA checkpoint AP50 on four domain adaptation benchmarks</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Adaptation scenario</th><th scope="col">AP50 (%) ↑</th><th scope="col">Checkpoint</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">VOC → Clipart</th><td>Real → artistic</td><td class="score">40.71</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/voc2clip/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
+              <tr><th scope="row">VOC → Watercolor</th><td>Real → artistic</td><td class="score">42.84</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/voc2water/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
+              <tr><th scope="row">Sim10k → Cityscapes</th><td>Synthetic → real</td><td class="score">63.50</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/sim2city/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
+              <tr><th scope="row">Cityscapes → Foggy Cityscapes</th><td>Weather adaptation</td><td class="score">55.81</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/city2foggy/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">COCO bounding-box AP at IoU 0.5, measured on the full target validation splits. Sim10k → Cityscapes evaluates the car category.</p>
+      </section>
+
+      <section id="resources" class="section" aria-labelledby="resources-title">
+        <div class="section-heading">
+          <p class="section-kicker">Resources</p>
+          <h2 id="resources-title">Data and models for your experiments</h2>
+          <p>Download the reference generated datasets, target instance banks, and MRT checkpoints.</p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <h3>Generated datasets</h3>
+            <p>Image and COCO annotation archives for all four benchmarks.</p>
+            <ul class="resource-links">
+              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_voc2clip.zip">VOC → Clipart <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_voc2water.zip">VOC → Watercolor <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_sim2city.zip">Sim10k → Cityscapes <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_city2foggy.zip">Cityscapes → Foggy Cityscapes <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <a class="text-link" href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data">Browse ASA_data <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="resource-card">
+            <h3>MRT checkpoints</h3>
+            <p>ResNet-50 MRT checkpoints for the four benchmarks, with evaluated metrics and file checksums.</p>
+            <ul class="resource-links">
+              <li>Four benchmark-specific model folders</li>
+              <li>Full-validation AP50 results</li>
+              <li>Checkpoint and annotation SHA256 hashes</li>
+            </ul>
+            <a class="text-link" href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model">Browse ASA_model <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="crop-resources">
+          <h3>Preprocessed target instances</h3>
+          <p>We provide target training instances cropped using ground-truth boxes, together with their precomputed features, for target instance pasting. Extract the archives under your dataset root.</p>
+          <ul class="resource-links">
+            <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/clipart_target_instances.zip">Clipart instances</a><span> → <code>crops/clipart/</code></span></li>
+            <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/watercolor_target_instances.zip">Watercolor instances</a><span> → <code>crops/watercolor/</code></span></li>
+          </ul>
+          <p>For additional benchmarks such as Cityscapes → Foggy Cityscapes and Sim10k → Cityscapes, obtain target-domain predictions with a baseline DAOD model and use <code>crop_foreground.py</code> to crop instances from its scored COCO predictions.</p>
+        </div>
+        <p class="resource-note">The Hugging Face repositories are currently private. Downloads require an authenticated account with access.</p>
+      </section>
+
+      <section id="acknowledgements" class="section" aria-labelledby="acknowledgements-title">
+        <div class="section-heading"><p class="section-kicker">Built on open research</p><h2 id="acknowledgements-title">Acknowledgements</h2></div>
+        <div class="copy"><p>We thank the authors and maintainers of <a href="https://github.com/JeremyZhao1998/MRT-release">MRT</a>, <a href="https://github.com/fundamentalvision/Deformable-DETR">Deformable DETR</a>, <a href="https://github.com/huggingface/diffusers">Diffusers</a>, and <a href="https://huggingface.co/stabilityai/stable-diffusion-3.5-medium">Stable Diffusion 3.5 Medium</a>.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner"><p><strong>ASA</strong> · Appearance and Structure-Aligned Image Generation · AAAI2027</p><a class="back-top" href="#top">Back to top ↑</a></div></footer>
+  </body>
+</html>
