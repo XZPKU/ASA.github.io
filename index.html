@@ -20,8 +20,8 @@
           <a href="#abstract">Abstract</a>
           <a href="#motivation">Motivation</a>
           <a href="#method">Method</a>
+          <a href="#visual-results">Visual results</a>
           <a href="#results">Results</a>
-          <a href="#resources">Resources</a>
         </div>
       </nav>
     </header>
@@ -31,13 +31,15 @@
         <p class="project-mark">ASA</p>
         <h1 id="project-title">Appearance and Structure-aligned<br>Image Generation For<br>Domain Adaptation Object Detection</h1>
         <p class="venue">AAAI2027</p>
+        <p class="authors">Zhu Xu, Zijing Zhao, Qingchao Chen, Yang Liu<sup aria-label="corresponding author">†</sup></p>
+        <p class="corresponding-author"><span aria-hidden="true">†</span> Corresponding author</p>
         <p class="hero-subtitle">Target-like appearance, faithful object layouts.</p>
         <div class="actions" aria-label="Project resources">
           <!-- Paper URL intentionally empty. Fill href when a public paper URL is available. -->
           <a id="paper-link" class="button disabled" href="" aria-disabled="true" tabindex="-1" data-pending-link>Paper <span class="pending-label">Coming soon</span></a>
-          <a class="button primary" href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model" target="_blank" rel="noopener noreferrer">Models <span aria-hidden="true">↗</span></a>
-          <a class="button" href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data" target="_blank" rel="noopener noreferrer">Datasets <span aria-hidden="true">↗</span></a>
-          <a class="button" href="#method">Method overview <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model" target="_blank" rel="noopener noreferrer">Models</a>
+          <a class="button" href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data" target="_blank" rel="noopener noreferrer">Datasets</a>
+          <a class="button" href="#method">Method overview</a>
         </div>
       </section>
 
@@ -116,66 +118,64 @@
         </div>
       </section>
 
+      <section id="visual-results" class="section" aria-labelledby="visual-results-title">
+        <div class="section-heading">
+          <p class="section-kicker">Qualitative results</p>
+          <h2 id="visual-results-title">Target appearance, faithful layouts</h2>
+          <p>Comparison across image-generation methods on shared object layouts. ASA changes the visual domain while retaining the objects and their locations.</p>
+        </div>
+        <figure class="wide-figure">
+          <a class="figure-link" href="assets/qualitative_comparison.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the qualitative comparison at full resolution">
+            <img src="assets/qualitative_comparison.webp" alt="Qualitative comparison of source images, GLIGEN, style-transfer methods, ASA with source and adapted layouts, and target-style references. Detection boxes are shown for each image." loading="lazy" decoding="async" width="1920" height="415">
+          </a>
+          <figcaption><strong>Qualitative comparison.</strong> Existing generation methods and ASA variants are compared on the same scenes, including real, synthetic, and artistic examples. Bounding boxes show the layouts used to preserve detection supervision. Select the figure to view it at full resolution.</figcaption>
+        </figure>
+      </section>
+
       <section id="results" class="section" aria-labelledby="results-title">
         <div class="section-heading">
           <p class="section-kicker">Experiments</p>
-          <h2 id="results-title">MRT + ASA on four benchmarks</h2>
-          <p>Results measured with the released MRT code and checkpoints on each complete target validation split.</p>
+          <h2 id="results-title">Results on four benchmarks</h2>
+          <p>Table 1 compares ASA with prior DAOD methods across four adaptation benchmarks.</p>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="MRT evaluation results; scroll horizontally on small screens">
-          <table class="results-table">
-            <caption class="sr-only">MRT + ASA checkpoint AP50 on four domain adaptation benchmarks</caption>
-            <thead><tr><th scope="col">Benchmark</th><th scope="col">Adaptation scenario</th><th scope="col">AP50 (%) ↑</th><th scope="col">Checkpoint</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">VOC → Clipart</th><td>Real → artistic</td><td class="score">40.71</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/voc2clip/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
-              <tr><th scope="row">VOC → Watercolor</th><td>Real → artistic</td><td class="score">42.84</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/voc2water/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
-              <tr><th scope="row">Sim10k → Cityscapes</th><td>Synthetic → real</td><td class="score">63.50</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/sim2city/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
-              <tr><th scope="row">Cityscapes → Foggy Cityscapes</th><td>Weather adaptation</td><td class="score">55.81</td><td><a href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model/resolve/main/city2foggy/model_best.pth">Download <span aria-hidden="true">↓</span></a></td></tr>
-            </tbody>
-          </table>
+        <div class="paper-results">
+          <div class="paper-results-heading">
+            <div>
+              <h3>Benchmark comparison (Table 1)</h3>
+              <p>Each panel is cropped from the paper. Scroll or use the controls to view the other two benchmarks.</p>
+            </div>
+            <div class="carousel-controls" aria-label="Benchmark table navigation">
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Show the previous two benchmarks" aria-controls="benchmark-carousel" disabled>← Previous</button>
+              <span class="carousel-status" data-carousel-status aria-live="polite">Benchmarks 1–2 of 4</span>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Show the next two benchmarks" aria-controls="benchmark-carousel">Next →</button>
+            </div>
+          </div>
+          <div id="benchmark-carousel" class="benchmark-carousel" tabindex="0" role="region" aria-label="Paper Table 1 benchmark comparisons; scroll horizontally to see two more benchmarks">
+            <div class="benchmark-track">
+              <div class="benchmark-slide" role="group" aria-label="Benchmarks 1 and 2 of 4">
+                <figure class="benchmark-card">
+                  <a class="figure-link" href="assets/table1_voc_clipart.png" target="_blank" rel="noopener noreferrer" aria-label="Open VOC to Clipart Table 1 results at full resolution"><img src="assets/table1_voc_clipart.png" alt="Paper Table 1(a): method comparison on VOC to Clipart, showing source-only, prior DAOD methods, MRT, and ASA source and adapted layouts with mAP scores." loading="lazy" decoding="async" width="300" height="398"></a>
+                  <figcaption><strong>VOC → Clipart</strong><br>Table 1(a) · mAP</figcaption>
+                </figure>
+                <figure class="benchmark-card">
+                  <a class="figure-link" href="assets/table1_voc_watercolor.png" target="_blank" rel="noopener noreferrer" aria-label="Open VOC to Watercolor Table 1 results at full resolution"><img src="assets/table1_voc_watercolor.png" alt="Paper Table 1(b): method comparison on VOC to Watercolor, showing source-only, prior DAOD methods, MRT, and ASA source and adapted layouts with mAP scores." loading="lazy" decoding="async" width="309" height="398"></a>
+                  <figcaption><strong>VOC → Watercolor</strong><br>Table 1(b) · mAP</figcaption>
+                </figure>
+              </div>
+              <div class="benchmark-slide" role="group" aria-label="Benchmarks 3 and 4 of 4">
+                <figure class="benchmark-card">
+                  <a class="figure-link" href="assets/table1_sim10k_cityscapes.png" target="_blank" rel="noopener noreferrer" aria-label="Open Sim10k to Cityscapes Table 1 results at full resolution"><img src="assets/table1_sim10k_cityscapes.png" alt="Paper Table 1(c): method comparison on Sim10k to Cityscapes, showing source-only, prior DAOD methods, MRT, and ASA source and adapted layouts with car mAP scores." loading="lazy" decoding="async" width="279" height="398"></a>
+                  <figcaption><strong>Sim10k → Cityscapes</strong><br>Table 1(c) · car mAP</figcaption>
+                </figure>
+                <figure class="benchmark-card">
+                  <a class="figure-link" href="assets/table1_cityscapes_foggy.png" target="_blank" rel="noopener noreferrer" aria-label="Open Cityscapes to Foggy Cityscapes Table 1 results at full resolution"><img src="assets/table1_cityscapes_foggy.png" alt="Paper Table 1(d): method comparison on Cityscapes to Foggy Cityscapes, showing source-only, prior DAOD methods, MRT, and ASA source layout with mAP scores." loading="lazy" decoding="async" width="303" height="398"></a>
+                  <figcaption><strong>Cityscapes → Foggy Cityscapes</strong><br>Table 1(d) · mAP</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <p class="table-note">Source: paper Table 1. Sim10k → Cityscapes reports car mAP; the other benchmarks report mAP. Bold and underlined values in the source indicate the best and second-best results.</p>
         </div>
-        <p class="table-note">COCO bounding-box AP at IoU 0.5, measured on the full target validation splits. Sim10k → Cityscapes evaluates the car category.</p>
-      </section>
-
-      <section id="resources" class="section" aria-labelledby="resources-title">
-        <div class="section-heading">
-          <p class="section-kicker">Resources</p>
-          <h2 id="resources-title">Data and models for your experiments</h2>
-          <p>Download the reference generated datasets, target instance banks, and MRT checkpoints.</p>
-        </div>
-        <div class="resource-grid">
-          <article class="resource-card">
-            <h3>Generated datasets</h3>
-            <p>Image and COCO annotation archives for all four benchmarks.</p>
-            <ul class="resource-links">
-              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_voc2clip.zip">VOC → Clipart <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_voc2water.zip">VOC → Watercolor <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_sim2city.zip">Sim10k → Cityscapes <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/inpaintda_city2foggy.zip">Cityscapes → Foggy Cityscapes <span aria-hidden="true">↗</span></a></li>
-            </ul>
-            <a class="text-link" href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data">Browse ASA_data <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="resource-card">
-            <h3>MRT checkpoints</h3>
-            <p>ResNet-50 MRT checkpoints for the four benchmarks, with evaluated metrics and file checksums.</p>
-            <ul class="resource-links">
-              <li>Four benchmark-specific model folders</li>
-              <li>Full-validation AP50 results</li>
-              <li>Checkpoint and annotation SHA256 hashes</li>
-            </ul>
-            <a class="text-link" href="https://huggingface.co/xzzzzzzzzzzzzzz/ASA_model">Browse ASA_model <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-        <div class="crop-resources">
-          <h3>Preprocessed target instances</h3>
-          <p>We provide target training instances cropped using ground-truth boxes, together with their precomputed features, for target instance pasting. Extract the archives under your dataset root.</p>
-          <ul class="resource-links">
-            <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/clipart_target_instances.zip">Clipart instances</a><span> → <code>crops/clipart/</code></span></li>
-            <li><a href="https://huggingface.co/datasets/xzzzzzzzzzzzzzz/ASA_data/resolve/main/watercolor_target_instances.zip">Watercolor instances</a><span> → <code>crops/watercolor/</code></span></li>
-          </ul>
-          <p>For additional benchmarks such as Cityscapes → Foggy Cityscapes and Sim10k → Cityscapes, obtain target-domain predictions with a baseline DAOD model and use <code>crop_foreground.py</code> to crop instances from its scored COCO predictions.</p>
-        </div>
-        <p class="resource-note">The Hugging Face repositories are currently private. Downloads require an authenticated account with access.</p>
       </section>
 
       <section id="acknowledgements" class="section" aria-labelledby="acknowledgements-title">

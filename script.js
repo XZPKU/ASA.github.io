@@ -43,6 +43,44 @@ if (toggle && navigation) {
   window.matchMedia("(min-width: 621px)").addEventListener("change", closeMenu);
 }
 
+const carousel = document.querySelector("#benchmark-carousel");
+if (carousel) {
+  const slides = Array.from(carousel.querySelectorAll(".benchmark-slide"));
+  const previous = document.querySelector("[data-carousel-prev]");
+  const next = document.querySelector("[data-carousel-next]");
+  const status = document.querySelector("[data-carousel-status]");
+  let activeSlide = 0;
+
+  const updateCarousel = () => {
+    activeSlide = Math.min(
+      slides.length - 1,
+      Math.max(0, Math.round(carousel.scrollLeft / carousel.clientWidth))
+    );
+    if (previous) previous.disabled = activeSlide === 0;
+    if (next) next.disabled = activeSlide === slides.length - 1;
+    if (status) {
+      const firstBenchmark = activeSlide * 2 + 1;
+      const lastBenchmark = Math.min(firstBenchmark + 1, slides.length * 2);
+      status.textContent = `Benchmarks ${firstBenchmark}–${lastBenchmark} of ${slides.length * 2}`;
+    }
+  };
+
+  const showSlide = (index) => {
+    const slide = slides[index];
+    if (!slide) return;
+    carousel.scrollTo({
+      left: carousel.scrollLeft + slide.getBoundingClientRect().left - carousel.getBoundingClientRect().left,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  };
+
+  previous?.addEventListener("click", () => showSlide(activeSlide - 1));
+  next?.addEventListener("click", () => showSlide(activeSlide + 1));
+  carousel.addEventListener("scroll", updateCarousel, { passive: true });
+  window.addEventListener("resize", updateCarousel);
+  updateCarousel();
+}
+
 // Progressive enhancement: native anchors and all content work without JS.
 if ("IntersectionObserver" in window && navigation) {
   const links = Array.from(navigation.querySelectorAll('a[href^="#"]'));
